@@ -29,4 +29,4 @@ A Discourse plugin that extends calendar events with automated user participatio
 1. Add the plugin to your Discourse's `plugins` directory:
    ```bash
    cd /var/discourse/plugins
-   git clone https://github.com/omegerard/gipso-event-participation-ui.git
+   git clone https://github.com/omegerard/gipso-event-participation.git
