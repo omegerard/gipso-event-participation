@@ -1,0 +1,45 @@
+.gipso-event-message {
+  border-radius: 0.5em;
+  padding: 1em 1.2em;
+  margin: 1em 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    font-weight: bold;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  &.success {
+    background-color: #e6f4ea;  // light green
+    color: #217a38;             // dark green
+    border: 1px solid #b6e2c2;
+  }
+
+  &.info {
+    background-color: #e8f0fe;  // light blue
+    color: #1a56db;             // blue
+    border: 1px solid #c4d6fa;
+  }
+
+  &.warning {
+    background-color: #fff4e5;  // light orange
+    color: #a15d00;             // dark orange
+    border: 1px solid #ffd8a8;
+  }
+
+  &.dank {
+    background-color: #f0f4f8;  // lichtgrijs/blauw
+    color: #334155;             // donkergrijs/blauw
+    border: 1px solid #cfd8e3;
+  }
+}
+

@@ -1,0 +1,9 @@
+nl:
+  js:
+    gipso_event:
+      message:
+        going: "OK, je bent ingeschreven 🙌. Alle info over het event vind je <a href=\"%{url}\">hier</a>."
+        not_going: "🙏 Dank dat je laat weten dat je niet aanwezig zal zijn. 📧 Stuur ons gerust een suggestie voor een themasessie die je niet wil missen."
+        not_registered: "Inschrijven is eenvoudig: klik op de 'Gaan' knop ✅."
+        login_required: "Inschrijven kan als je ingelogd bent. 👉 Klik op de knop 'Aanmelden' bovenaan rechts."
+

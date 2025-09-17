@@ -1,0 +1,8 @@
+en:
+  js:
+    gipso_event:
+      message:
+        going: "OK, you’re registered 🙌. You can find all the event details <a href=\"%{url}\">here</a>."
+        not_going: "🙏 Thanks for letting us know you won’t attend. 📧 Feel free to email us a suggestion for a theme session you’d love to join next time."
+        not_registered: "Signing up is easy: just click the ‘Going’ button ✅."
+        login_required: "You need to be logged in to sign up. 👉 Click the ‘Log in’ button at the top right."
