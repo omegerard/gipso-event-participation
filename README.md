@@ -1,4 +1,4 @@
-# Gipso Event Participation UI
+# Gipso Event Participation
 
 A Discourse plugin that extends calendar events with automated user participation management, access control, and seamless event registration workflow.
 
