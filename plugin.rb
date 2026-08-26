@@ -1,6 +1,6 @@
 # name: gipso-event-participation
 # about: Show event participation messages below event details
-# version: 0.9
+# version: 0.10
 # authors: Ludo Vangilbergen
 
 register_asset "stylesheets/common/event_participation_message.scss"
@@ -14,7 +14,7 @@ after_initialize do
     end
   end
 
-  require_dependency "discourse_post_event/invitee"
+  # require_dependency "discourse_post_event/invitee"
 
   # Extra veld aan PostSerializer
 
@@ -38,7 +38,7 @@ add_to_serializer(:post, :event_participation_message,
       when nil
         type = "info"
         I18n.t("js.gipso_event.message.not_registered")
-      when DiscoursePostEvent::Invitee.statuses[:going]
+      when DiscourseEvents::Events::Invitee.statuses[:going]
       	type = "success"
       	# ✅ juiste URL naar eerste topic in de categorie
       	group_name = event.custom_fields["participants_group_name"]
@@ -49,7 +49,7 @@ add_to_serializer(:post, :event_participation_message,
         	url = "/t/#{first_topic.slug}/#{first_topic.id}" if first_topic
       	end
       	msg = I18n.t("js.gipso_event.message.going", url: url)
-      when DiscoursePostEvent::Invitee.statuses[:not_going]
+      when DiscourseEvents::Events::Invitee.statuses[:not_going]
         type = "warning"
         I18n.t("js.gipso_event.message.not_going")
       else
@@ -65,7 +65,7 @@ end
   #
   # Hooks op RSVP events
   #
-  DiscoursePostEvent::Invitee.class_eval do
+  DiscourseEvents::Events::Invitee.class_eval do
     after_create_commit do
       handle_group_membership
       publish_message
@@ -90,7 +90,7 @@ def handle_group_membership
   group = Group.find_by(name: group_name)
   return unless group
 
-  if status == DiscoursePostEvent::Invitee.statuses[:going]
+  if status == DiscourseEvents::Events::Invitee.statuses[:going]
     # Voeg gebruiker toe aan de groep
     group.add(user) unless group.users.include?(user)
 
@@ -138,7 +138,7 @@ end
           I18n.t("js.gipso_event.message.not_registered")
         else
           case status
-          when DiscoursePostEvent::Invitee.statuses[:going]
+          when DiscourseEvents::Events::Invitee.statuses[:going]
             group_name = event.custom_fields["participants_group_name"]
             if group_name.present?
               category = Category.find_by(name: group_name)
@@ -154,7 +154,7 @@ end
             else
               I18n.t("js.gipso_event.message.going", url: "#")
             end
-          when DiscoursePostEvent::Invitee.statuses[:not_going]
+          when DiscourseEvents::Events::Invitee.statuses[:not_going]
             I18n.t("js.gipso_event.message.not_going")
           else
             I18n.t("js.gipso_event.message.not_registered")
@@ -166,9 +166,9 @@ type =
     "info"
   else
     case status
-    when DiscoursePostEvent::Invitee.statuses[:going]
+    when DiscourseEvents::Events::Invitee.statuses[:going]
       "success"
-    when DiscoursePostEvent::Invitee.statuses[:not_going]
+    when DiscourseEvents::Events::Invitee.statuses[:not_going]
       "dank"      # of "info", afhankelijk van je ontwerp
     else
       "warning"
@@ -189,4 +189,3 @@ type =
     end
   end
 end
-
